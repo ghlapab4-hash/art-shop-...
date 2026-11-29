@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>art shop - ร้านขายไอดีเกมและเติมเกมออนไลน์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #FFF6FA;
+            --bg-card: #FFFFFF;
+            --pink-primary: #FF5C9D;
+            --pink-hover: #E84385;
+            --pink-soft: #FFE4F0;
+            --pink-border: #FFC2DC;
+            --text-dark: #4A3540;
+            --text-muted: #967B88;
+            --shadow: 0 6px 20px rgba(255, 92, 157, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar ตามสไตล์ในคลิป */
+        .navbar {
+            background: var(--bg-card);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(255, 92, 157, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--pink-primary);
+            cursor: pointer;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #FF85B8, #FF4791);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(255, 71, 145, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            border: none;
+            background: var(--pink-soft);
+            color: var(--pink-primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--pink-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 92, 157, 0.3);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* แถบประกาศวิ่ง & แบนเนอร์ */
+        .announcement-bar {
+            background: white;
+            border: 1px solid var(--pink-border);
+            border-radius: 15px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+        }
+
+        .badge-pink {
+            background: var(--pink-primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .banner-box {
+            background: linear-gradient(120deg, #FF7EB3 0%, #FF5C9D 100%);
+            border-radius: 22px;
+            padding: 30px 25px;
+            color: white;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 92, 157, 0.25);
+        }
+
+        .banner-box h1 {
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+        }
+
+        .banner-box p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* การ์ดโปรไฟล์ร้าน & ปุ่มลัด */
+        .store-header-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--pink-soft);
+        }
+
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .store-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--pink-soft);
+            border: 3px solid var(--pink-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--pink-primary);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #FF6BA6, #FF4791);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(255, 71, 145, 0.3);
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 71, 145, 0.4);
+        }
+
+        .btn-pink:disabled {
+            background: #D8C7CF;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* หมวดหมู่และรายการสินค้า */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--pink-soft);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            background: #FFEBF3;
+        }
+
+        .product-body {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-tag {
+            display: inline-block;
+            background: var(--pink-soft);
+            color: var(--pink-primary);
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            width: fit-content;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0 12px;
+            font-size: 0.85rem;
+        }
+
+        .price-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pink-primary);
+        }
+
+        .stock-badge {
+            background: #F4F9F4;
+            color: #2E9E5B;
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .stock-badge.out {
+            background: #FFF0F0;
+            color: #E04848;
+        }
+
+        /* หน้าต่างแต่ละแท็บ (SPA Pages) */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ตารางสถานะออเดอร์ & หลังบ้าน */
+        .card-box {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--pink-soft);
+            margin-bottom: 20px;
+        }
+
+        .order-item {
+            border: 1px solid var(--pink-border);
+            border-radius: 15px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #FFFBFD;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background: #FFF4E5; color: #E68A00; }
+        .status-done { background: #E6F8EE; color: #1E9E5A; }
+
+        /* ปุ่มติดต่อตามคลิป */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-radius: 16px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .contact-card:hover { transform: scale(1.02); }
+        .bg-fb { background: linear-gradient(135deg, #1877F2, #3B82F6); }
+        .bg-line { background: linear-gradient(135deg, #06C755, #10B981); }
+        .bg-tt { background: linear-gradient(135deg, #27272A, #52525B); }
+        .bg-ig { background: linear-gradient(135deg, #EC4899, #F43F5E); }
+
+        /* Modal สั่งซื้อ & Modal แอดมิน */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 53, 64, 0.45);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 15px;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 15px 40px rgba(255, 92, 157, 0.25);
+            border: 2px solid var(--pink-soft);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--pink-border);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--pink-primary);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--pink-soft);
+        }
+
+        th {
+            background: var(--pink-soft);
+            color: var(--pink-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูด้านบน -->
+    <nav class="navbar">
+        <div class="brand" onclick="switchPage('home')">
+            <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <span>art shop</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" id="nav-home" onclick="switchPage('home')">
+                <i class="fa-solid fa-store"></i> หน้าหลักร้าน
+            </button>
+            <button class="nav-btn" id="nav-status" onclick="switchPage('status')">
+                <i class="fa-solid fa-clock-rotate-left"></i> เช็กสถานะออเดอร์
+            </button>
+            <button class="nav-btn" id="nav-contact" onclick="switchPage('contact')">
+                <i class="fa-solid fa-headset"></i> ติดต่อร้านค้า
+            </button>
+            <button class="nav-btn" id="nav-admin" onclick="openAdminGate()">
+                <i class="fa-solid fa-user-shield"></i> หลังบ้านแอดมิน
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ==================== หน้าหลักร้าน ==================== -->
+        <section id="page-home" class="page-section active">
+            <div class="announcement-bar">
+                <span class="badge-pink"><i class="fa-solid fa-bullhorn"></i> ประกาศ</span>
+                <marquee behavior="scroll" direction="left">ยินดีต้อนรับสู่ร้าน art shop บริการขายไอดีเกมและเติมเกมออนไลน์ 24 ชม. สต็อกอัปเดตเรียลไทม์!</marquee>
+            </div>
+
+            <div class="banner-box">
+                <h1>✨ ยินดีต้อนรับสู่ art shop ✨</h1>
+                <p>ศูนย์รวมไอดีเกมคุณภาพ & บริการเติมเกมราคาสุดคุ้ม รวดเร็ว ปลอดภัย 100%</p>
+            </div>
+
+            <div class="store-header-card">
+                <div class="store-info">
+                    <div class="store-avatar"><i class="fa-solid fa-crown"></i></div>
+                    <div>
+                        <h3 style="color: var(--pink-primary);">art shop Official</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">เปิดให้บริการทุกวัน • ระบบตัดสต็อกอัตโนมัติ</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-pink" onclick="switchPage('status')">
+                        <i class="fa-solid fa-list-check"></i> เช็กสถานะคิวเติม
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <i class="fa-solid fa-fire" style="color: var(--pink-primary);"></i> สินค้าแนะนำ & แพ็กเกจเติมเกม
+            </div>
+
+            <div class="product-grid" id="product-list">
+                <!-- สินค้าจะถูกโหลดมาแสดงตรงนี้ -->
+            </div>
+        </section>
+
+        <!-- ==================== หน้าเช็กสถานะออเดอร์ ==================== -->
+        <section id="page-status" class="page-section">
+            <div class="card-box">
+                <div class="section-title">
+                    <i class="fa-solid fa-clipboard-check" style="color: var(--pink-primary);"></i> ติดตามสถานะการสั่งซื้อแบบเรียลไทม์
+                </div>
+                <div id="public-order-list">
+                    <!-- รายการออเดอร์ทั้งหมด -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== หน้าติดต่อร้านค้า ==================== -->
+        <section id="page-contact" class="page-section">
+            <div class="card-box" style="text-align: center;">
+                <div class="brand-icon" style="margin: 0 auto 12px; width: 50px; height: 50px; font-size: 1.4rem;">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h2 style="color: var(--pink-primary); margin-bottom: 6px;">ช่องทางติดต่อร้าน art shop</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 22px;">พบปัญหาการใช้งานหรือสอบถามเพิ่มเติม ทักแชทได้ตลอดเวลาเลยน้า</p>
+
+                <div class="contact-list">
+                    <a href="#" class="contact-card bg-fb" onclick="alert('ใส่ลิงก์เพจ Facebook ของร้านตรงนี้ครับ')">
+                        <span><i class="fa-brands fa-facebook"></i> Facebook Page : art shop</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="#" class="contact-card bg-line" onclick="alert('ใส่ลิงก์ LINE Official ของร้านตรงนี้ครับ')">
+                        <span><i class="fa-brands fa-line"></i> LINE Official : @artshop</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="#" class="contact-card bg-tt" onclick="alert('ใส่ลิงก์ TikTok ของร้านตรงนี้ครับ')">
+                        <span><i class="fa-brands fa-tiktok"></i> TikTok Shop : @artshop.game</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="#" class="contact-card bg-ig" onclick="alert('ใส่ลิงก์ Instagram ของร้านตรงนี้ครับ')">
+                        <span><i class="fa-brands fa-instagram"></i> Instagram : @artshop_official</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== หน้าหลังบ้านแอดมิน ==================== -->
+        <section id="page-admin" class="page-section">
+            <div class="card-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                    <h2 style="color: var(--pink-primary);"><i class="fa-solid fa-gears"></i> ระบบจัดการหลังบ้าน (Admin)</h2>
+                    <button class="nav-btn" onclick="switchPage('home')"><i class="fa-solid fa-arrow-left"></i> กลับหน้าร้าน</button>
+                </div>
+
+                <!-- ฟอร์มเพิ่มสินค้าใหม่ -->
+                <div style="background: var(--bg-main); padding: 16px; border-radius: 16px; margin-bottom: 20px; border: 1px dashed var(--pink-primary);">
+                    <h4 style="margin-bottom: 12px; color: var(--pink-primary);">+ เพิ่มสินค้า / เติมรายการใหม่</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                        <input type="text" id="new-name" class="form-control" placeholder="ชื่อสินค้า (เช่น ไอดีไก่ตัน)">
+                        <input type="text" id="new-tag" class="form-control" placeholder="หมวดหมู่ (เช่น Free Fire)">
+                        <input type="number" id="new-price" class="form-control" placeholder="ราคา (บาท)">
+                        <input type="number" id="new-stock" class="form-control" placeholder="จำนวนสต็อก">
+                        <input type="text" id="new-img" class="form-control" placeholder="ลิงก์รูปภาพ (เว้นว่างได้)">
+                    </div>
+                    <button class="btn-pink" style="margin-top: 12px; width: 100%;" onclick="addProduct()">
+                        <i class="fa-solid fa-plus"></i> บันทึกสินค้าลงหน้าร้าน
+                    </button>
+                </div>
+
+                <!-- ตารางจัดการสต็อกสินค้า -->
+                <h4 style="margin-bottom: 10px;">📦 จัดการสต็อกสินค้าหน้าร้าน (เพิ่ม / ลด / ลบ)</h4>
+                <div class="table-wrap" style="margin-bottom: 25px;">
+                    <table>
+                    
